@@ -1,0 +1,7 @@
+{
+  "引入 execa 模块": {
+    "prefix": ["impt_execa"],
+    "body": ["import {execa} from 'execa' // * 引入 execa 执行异步命令 :: const {stdout} = await execa`npm run build`", ""],
+    "description": ["引入 execa 模块"]
+  }
+}

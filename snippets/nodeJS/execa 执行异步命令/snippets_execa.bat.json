@@ -1,0 +1,11 @@
+{
+  "安装 execa 执行异步命令": {
+    "prefix": ["npm_execa"],
+    "body": [
+      "ECHO.* 安装 execa 执行异步命令 :: https://npm.io/package/execa; https://www.npmjs.com/package/execa",
+      "call npm i execa --registry https://registry.npmmirror.com",
+      ""
+    ],
+    "description": ["安装 express Web应用框架"]
+  }
+}
