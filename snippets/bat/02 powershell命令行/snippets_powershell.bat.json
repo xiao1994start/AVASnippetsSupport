@@ -77,8 +77,7 @@
       "    \"  \\$updated = \\$importLine + \\$nl + \\$content;\" ^",
       "    \"  \\$updated = [System.Text.RegularExpressions.Regex]::Replace(\\$updated, \\$replacePattern, \\$replaceWith);\" ^",
       "    \"  [System.IO.File]::WriteAllText(\\$path, \\$updated, \\$utf8NoBom);\" ^",
-      "    \"}\"",
-      ""
+      "    \"}\""
     ],
     "description": ["powershell 查找替换字符串"]
   },
