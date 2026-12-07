@@ -17,7 +17,7 @@
   "游戏窗口的图标": {
     "prefix": ["define_config_window_icon"],
     "body": ["define config.window_icon = \"gui/window_icon.png\""],
-    "description": "游戏窗口的图标"
+    "description": ["游戏窗口的图标"]
   },
   "定义固定样式": {
     "prefix": ["init_python_style_color"],

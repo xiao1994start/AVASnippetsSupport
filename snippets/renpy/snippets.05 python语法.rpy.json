@@ -7,11 +7,11 @@
   "self for renpy": {
     "prefix": ["slf_-self"],
     "body": "self",
-    "description": "self"
+    "description": ["self"]
   },
   "return 语句 for renpy": {
     "prefix": ["return_"],
     "body": "return ${1:# value}",
-    "description": "return 语句"
+    "description": ["return 语句"]
   }
 }
