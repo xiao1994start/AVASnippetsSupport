@@ -4,6 +4,7 @@
     "body": [
       "ECHO.全局安装 bun",
       "call npm install -g bun --allow-scripts=bun --registry https://registry.npmmirror.com",
+      "call bun upgrade",
       "ECHO.= bun 版本号: && call bun --version && call bun --revision",
       ""
     ],
@@ -33,6 +34,7 @@
       "",
       "ECHO.全局安装 bun",
       "call npm install -g bun --allow-scripts=bun --registry https://registry.npmmirror.com",
+      "call bun upgrade",
       "ECHO.= bun 版本号: && call bun --version && call bun --revision",
       "",
       "@REM ====================== 声明项目名称 ======================",
