@@ -44,7 +44,7 @@
       "  bun init .",
       "  CD /D \"%~dp0\"",
       ")",
-      "",
+      "$0",
       "@REM  ===  后处理-调试运行 ===",
       "if exist \"%USERPROFILE%\\.npmrc\" ( ECHO.清理 .npmrc 配置文件 && del /F /Q \"%USERPROFILE%\\.npmrc\" )",
       "",
