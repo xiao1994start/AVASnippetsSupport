@@ -47,7 +47,7 @@
   "npm 检查 软件仓库位置": {
     "prefix": ["npm_root_g"],
     "body": ["ECHO 检查 软件仓库位置: && call npm root -g", ""],
-    "description": "npm 检查 软件仓库位置"
+    "description": ["npm 检查 软件仓库位置"]
   },
   "npm 自定义仓库位置": {
     "prefix": ["npm_config_set_prefix"],
@@ -100,6 +100,21 @@
     "prefix": ["npm_install_g"],
     "body": ["npm i -g ${1:express} --registry https://registry.npmmirror.com", ""],
     "description": ["npm 安装模块 g(全局依赖)"]
+  },
+  "npm 审批安装模块(生产依赖)": {
+    "prefix": ["npm_install__allow_scripts"],
+    "body": ["npm install ${1:bun} --allow-scripts=${1:bun} --registry https://registry.npmmirror.com"],
+    "description": ["npm 审批安装模块(生产依赖)"]
+  },
+  "npm 审批安装模块(开发依赖)": {
+    "prefix": ["npm_install__allow_scripts_D"],
+    "body": ["npm install -D ${1:bun} --allow-scripts=${1:bun} --registry https://registry.npmmirror.com"],
+    "description": ["npm 审批安装模块(开发依赖)"]
+  },
+  "npm 审批安装模块(全局依赖)": {
+    "prefix": ["npm_install__allow_scripts_g"],
+    "body": ["npm install -g ${1:bun} --allow-scripts=${1:bun} --registry https://registry.npmmirror.com"],
+    "description": ["npm 审批安装模块(全局依赖)"]
   },
   "npm 卸载模块": {
     "prefix": ["npm_uninstall"],
