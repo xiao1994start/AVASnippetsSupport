@@ -3,8 +3,7 @@
     "prefix": ["npm_bun_g_allow_scripts"],
     "body": [
       "ECHO.全局安装 bun",
-      "call npm install -g bun --allow-scripts=bun --registry https://registry.npmmirror.com",
-      "call bun upgrade",
+      "call npm install -g bun @types/bun --allow-scripts=bun --registry https://registry.npmmirror.com",
       "ECHO.= bun 版本号: && call bun --version && call bun --revision",
       ""
     ],
@@ -33,8 +32,7 @@
       "set registry=https://registry.npmmirror.com",
       "@REM  * 全局安装 bun",
       "ECHO.全局安装 bun",
-      "call npm install -g bun --allow-scripts=bun --registry https://registry.npmmirror.com",
-      "call bun upgrade",
+      "call npm install -g bun @types/bun --allow-scripts=bun --registry https://registry.npmmirror.com",
       "ECHO.= bun 版本号: && call bun --version && call bun --revision",
       "@REM  ====================== 声明项目名称 ======================",
       "set \"project_name=123-bun\"",
