@@ -23,5 +23,10 @@
     "prefix": ["default", "deft_"],
     "body": ["default "],
     "description": ["default"]
+  },
+  "RGBA": {
+    "prefix": ["rgba"],
+    "body": ["rgba(${1:255},${2:255},${3:255},${4:1.0})"],
+    "description": ["RGBA"]
   }
 }
