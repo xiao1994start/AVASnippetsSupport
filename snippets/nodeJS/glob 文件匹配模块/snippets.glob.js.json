@@ -6,7 +6,7 @@
       "/** * # glob 递归查找目录下所有指定扩展名的文件",
       " * @async 异步函数，返回 Promise 对象",
       " *   await glob(pattern, options?)",
-      " * @pattern 文件路径模式，例如: 'src/**/*.js'",
+      " * @pattern 文件路径模式，例如: 'src/**/*.js' '**/*.js'",
       " * @options 常用选项参数",
       " *   @cwd 工作目录，默认当前目录",
       " *   @absolute 是否返回绝对路径，默认 false",
