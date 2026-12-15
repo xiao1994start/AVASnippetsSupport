@@ -35,7 +35,7 @@
       "call npm install -g bun @types/bun --allow-scripts=bun --registry https://registry.npmmirror.com",
       "ECHO.= bun 版本号: && call bun --version && call bun --revision",
       "@REM  ====================== 声明项目名称 ======================",
-      "set \"project_name=123-bun\"",
+      "set \"project_name=${1:111}-bun\"",
       "",
       "@REM  ===  初始化项目 ===",
       "if not exist \"%~dp0%project_name%\\\" (",
