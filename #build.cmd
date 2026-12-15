@@ -17,8 +17,8 @@ set "PATH=%NODE_HOME%;%XPATH%;"
 @REM  ECHO npm 版本号: && call npm -g i npm --registry https://registry.npmmirror.com && call npm -v
 @REM  ECHO 检查 软件仓库位置: && call npm root -g
 @REM  @REM  * 自定义插件必备库
-@REM  ECHO 正在安装 yo generate-code 库 && call npm i -g yo generator-code --registry https://registry.npmmirror.com
-@REM  ECHO 正在安装 @vscode/vsce 打包库（使用Yeoman进行创建:https://code.visualstudio.com/api/get-started/your-first-extension） && call npm i -g @vscode/vsce --registry https://registry.npmmirror.com
+@REM  ECHO 正在安装 yo generate-code 库 && call npm install -g yo generator-code --registry https://registry.npmmirror.com
+@REM  ECHO 正在安装 @vscode/vsce 打包库（使用Yeoman进行创建:https://code.visualstudio.com/api/get-started/your-first-extension） && call npm install -g @vscode/vsce --registry https://registry.npmmirror.com
 
 CD /D "%~dp0"
 ECHO.生成 package.json 文件 && call ECHO.|"%~dp0package.exe"
