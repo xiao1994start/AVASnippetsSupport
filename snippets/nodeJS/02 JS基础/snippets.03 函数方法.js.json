@@ -90,8 +90,8 @@
     "description": ["then 处理成功回调"]
   },
   "catch 异常状态处理": {
-    "prefix": ["catch_", "cach_"],
-    "body": ["catch((${1:error_可选}) => { ${2:callback_回调} })"],
+    "prefix": ["catch_", "cac"],
+    "body": ["catch(${1:(${2:error_可选}) => { ${3:callback_回调} }})"],
     "description": ["catch 异常状态处理"]
   },
   "throw 抛出异常": {
