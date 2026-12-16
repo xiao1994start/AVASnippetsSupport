@@ -74,7 +74,7 @@
       "  \"'    target: ''bun-windows-x64'', ',\" ^",
       "  \"'    outfile: ''./myApp'', ',\" ^",
       "  \"'    windows: { ',\" ^",
-      "  \"'      icon: ''./path/to/icon.ico'', // 可执行图标的ico文件路径 ',\" ^",
+      "  \"'      // icon: ''./path/to/icon.ico'', // 可执行图标的ico文件路径 ',\" ^",
       "  \"'      hideConsole: true, // 禁用后台终端（适用于图形用户界面应用程序） ',\" ^",
       "  \"'      // 额外的 Windows 元数据 ',\" ^",
       "  \"'      title: ''bunApp'', // 文件属性中的应用程序标题 ',\" ^",
