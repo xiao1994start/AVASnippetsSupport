@@ -35,87 +35,87 @@
     "description": ["export default 默认导出"]
   },
   "function () {...} 初始化声明提升|构造函数": {
-    "prefix": ["new_def_function_", "ndf_"],
+    "prefix": ["new_def_function", "ndf"],
     "body": ["function ${1:name}(${2:params}) {${0}}"],
     "description": ["function () {...} 初始化声明提升|构造函数"]
   },
   "const = () => {...} 箭头函数": {
-    "prefix": ["const_def_function_arrow_", "cdfa_"],
+    "prefix": ["const_def_function_arrow", "cdfa"],
     "body": ["const ${1:name} = (${2:params}) => { ${0} }"],
     "description": ["const = () => {...} 箭头函数"]
   },
   "const = function () => {...}": {
-    "prefix": ["const_def_function_", "cdf_"],
+    "prefix": ["const_def_function", "cdf"],
     "body": ["const ${1:name} = function (${2:params}) { ${0} }"],
     "description": ["const = function () => {...}"]
   },
   "() => return": {
-    "prefix": ["new_lambda_", "nlam_"],
+    "prefix": ["new_lambda", "nlam"],
     "body": ["(${1}) => (${0})"],
     "description": ["() => return"]
   },
   "() => {...}": {
-    "prefix": ["new_def_function_arrow_", "ndfa_"],
+    "prefix": ["new_def_function_arrow", "ndfa"],
     "body": ["(${1:}) => {${0}}"],
     "description": ["() => {...}"]
   },
   "async 异步声明": {
-    "prefix": ["async_", "asc_"],
+    "prefix": ["async", "asc"],
     "body": ["async ${1:}"],
     "description": ["async 异步声明"]
   },
   "await 等待Promise异步完成": {
-    "prefix": ["await_", "awa", "aw"],
+    "prefix": ["await", "awa", "aw"],
     "body": ["await ${1:}"],
     "description": ["await 等待Promise异步完成"]
   },
   "using 同步释放资源": {
-    "prefix": ["using_", "us"],
+    "prefix": ["using", "us"],
     "body": ["using ${1:}"],
     "description": ["using 同步释放资源"]
   },
   "await using 等待Promise异步释放资源": {
-    "prefix": ["await_using_", "awt_us_", "awus"],
+    "prefix": ["await_using", "awt_us", "awus"],
     "body": ["await using ${1:}"],
     "description": ["await using 等待Promise异步释放资源"]
   },
   "this 访问属性": {
-    "prefix": ["this_", "ths_"],
+    "prefix": ["this", "ths"],
     "body": ["this${1:.属性名}"],
     "description": ["this 访问属性"]
   },
   "then 处理成功回调": {
-    "prefix": ["then_", "thn_"],
+    "prefix": ["then", "thn"],
     "body": ["then((${1:value_可选}) => { ${2:callback_回调} })"],
     "description": ["then 处理成功回调"]
   },
   "catch 异常状态处理": {
-    "prefix": ["catch_", "cac"],
+    "prefix": ["catch", "cac"],
     "body": ["catch(${1:(${2:error_可选}) => { ${3:callback_回调} }})"],
     "description": ["catch 异常状态处理"]
   },
   "throw 抛出异常": {
-    "prefix": ["throw_err", "thw_"],
+    "prefix": ["throw_err", "thw"],
     "body": ["throw ${1:err}"],
     "description": ["throw 抛出异常"]
   },
   "throw 抛出自定义异常": {
-    "prefix": ["throw_new_Error_", "thwne_"],
+    "prefix": ["throw_new_Error", "thwne"],
     "body": ["throw new Error(`${1:example_Err}`)"],
     "description": ["throw 抛出自定义异常"]
   },
   "extends 继承关键字": {
-    "prefix": ["extends_", "extds_"],
+    "prefix": ["extends", "extds"],
     "body": ["extends ${1:继承}"],
     "description": ["extends 继承关键字"]
   },
   "return": {
-    "prefix": ["return_", "ret"],
+    "prefix": ["return", "ret"],
     "body": ["return ${0}"],
     "description": ["return 返回值"]
   },
   "if (import.meta.main) {...} 脚本调试": {
-    "prefix": ["if_main_"],
+    "prefix": ["if_main"],
     "body": ["if (import.meta.main) {", "  // * 调试当前脚本", "${0}", "}", ""],
     "description": ["if (import.meta.main) {...} 脚本调试"]
   },
@@ -140,17 +140,17 @@
     "description": ["返回当前模块（文件）的绝对URL地址"]
   },
   "setTimeout": {
-    "prefix": ["sett_"],
+    "prefix": ["setTimeout", "sett"],
     "body": ["setTimeout(() => {${1:console.log('回调')}}, ${2:1000});"],
     "description": ["setTimeout"]
   },
   "await setTimeout": {
-    "prefix": ["aw_sett_"],
+    "prefix": ["await_setTimeout", "awa_setTimeout"],
     "body": ["await new Promise((resolve) => setTimeout(resolve, ${1:3000}))"],
     "description": ["await setTimeout"]
   },
   "setInterval": {
-    "prefix": ["setint_"],
+    "prefix": ["setint"],
     "body": ["setInterval(() => {${1:console.log('回调')}}, ${2:1000});"],
     "description": ["setInterval"]
   }
