@@ -51,7 +51,7 @@
       "  ECHO.+ TypeScript :: @types/node 类型定义; typescript 构建工具; tsx 运行时加速器（监听文件变化 tsx watch filePath）",
       "  call npm install -g @types/node typescript tsx --registry https://registry.npmmirror.com/",
       "  call npm install -D @types/node typescript tsx --registry https://registry.npmmirror.com/",
-      "  ECHO.全局安装 bun",
+      "  ECHO.全局安装 bun 运行时环境",
       "  call npm install -g bun @types/bun --allow-scripts=bun --registry https://registry.npmmirror.com",
       "  ECHO.= bun 版本号: && call bun --version && call bun --revision",
       "  @REM  * axios 请求库",

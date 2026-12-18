@@ -2,7 +2,7 @@
   "安装 bun": {
     "prefix": ["npm_bun_g_allow_scripts"],
     "body": [
-      "ECHO.全局安装 bun",
+      "ECHO.全局安装 bun 运行时环境",
       "call npm install -g bun @types/bun --allow-scripts=bun --registry https://registry.npmmirror.com",
       "ECHO.= bun 版本号: && call bun --version && call bun --revision",
       ""
@@ -30,8 +30,7 @@
       "ECHO.npm 设置为淘宝镜像源 && call npm config set registry https://registry.npmmirror.com",
       "@REM  * 替换 npm 国内镜像源（临时）",
       "set registry=https://registry.npmmirror.com",
-      "@REM  * 全局安装 bun",
-      "ECHO.全局安装 bun",
+      "ECHO.全局安装 bun 运行时环境",
       "call npm install -g bun @types/bun --allow-scripts=bun --registry https://registry.npmmirror.com",
       "ECHO.= bun 版本号: && call bun --version && call bun --revision",
       "@REM  ====================== 声明项目名称 ======================",
