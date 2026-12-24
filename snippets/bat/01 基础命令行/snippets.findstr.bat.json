@@ -1,0 +1,12 @@
+{
+  "findstr": {
+    "prefix": ["findstr"],
+    "body": ["findstr \"${1:字符串}\""],
+    "description": ["搜索字符串"]
+  },
+  "findstr I": {
+    "prefix": ["findstr_I"],
+    "body": ["findstr /I \"${1:字符串}\""],
+    "description": ["搜索字符串(忽略大小写)"]
+  }
+}

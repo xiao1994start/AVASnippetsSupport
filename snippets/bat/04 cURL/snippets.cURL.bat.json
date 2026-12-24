@@ -8,8 +8,9 @@
       "@REM *    -S / --show-error    即使静默模式仍显示错误信息. 便于发现问题",
       "@REM *    -L / --location      自动跟随重定向. 确保获取到最终资源",
       "@REM *-# / --progress-bar      强制显示进度条 (覆盖 -s 的限制)",
-      "@REM *-o / --output            输出到指定文件",
-      "curl -SL ${1:URL} -o ${2:filename}",
+      "@REM *-O -J                    使用远程文件名保存 解析`Content-Disposition`中的文件名",
+      "@REM *-o / --output            输出到指定文件 (与 -O -J 互斥)",
+      "curl -SL -J -O ${1:URL}",
       ""
     ],
     "description": "cURL 下载"
