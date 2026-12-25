@@ -2,7 +2,7 @@
   "npm 帮助说明": {
     "prefix": ["npm_help"],
     "body": [
-      "@REM npm 说明：",
+      "@REM # npm 说明：",
       "@REM 临时代理 --registry https://registry.npmmirror.com",
       "@REM 配置参数:{",
       "@REM   -G 全局安装",
@@ -14,20 +14,19 @@
     ],
     "description": ["npm帮助说明"]
   },
-  "npm 版本号": {
-    "prefix": ["npm_version"],
-    "body": ["ECHO = npm 版本号: && call npm -v", ""],
-    "description": ["npm 版本号"]
-  },
-  "npm 初始化新项目": {
-    "prefix": ["npm_init"],
-    "body": ["ECHO.* 初始化 npm 项目 && call npm init", ""],
-    "description": ["npm 初始化新项目"]
-  },
-  "npm 自动初始化新项目(默认配置)": {
-    "prefix": ["npm_init_y"],
-    "body": ["ECHO.* 自动初始化 npm 项目", "call npm init -y", ""],
-    "description": ["npm 自动初始化新项目(默认配置)"]
+  "npm 安全机制批准": {
+    "prefix": ["npm_approve"],
+    "body": [
+      "ECHO.= 安全机制批准 + 重建项目依赖",
+      "@REM  ! npm approve-scripts::https://npm.nodejs.cn/cli/v12/commands/npm-approve-scripts",
+      "@REM  ? --all 一次性批准每个带有未经审核安装脚本的软件包",
+      "@REM  ? --allow-scripts-pending 允许批准带有未经审核安装脚本的软件包",
+      "call npm approve-scripts --allow-scripts-pending && call npm install-scripts approve --all",
+      "@REM  * 重建项目依赖（ --force 强制重建【一般不需要】 ）",
+      "call npm rebuild",
+      ""
+    ],
+    "description": ["npm 安全机制批准"]
   },
   "npm 缓存清理": {
     "prefix": ["npm_cache_clean"],
@@ -39,15 +38,10 @@
     "body": ["ECHO - 清理 npm 缓存（禁用：推荐的保护功能） && call npm cache clean --force", ""],
     "description": ["npm 缓存清理（禁用：推荐的保护功能）"]
   },
-  "npm 升级": {
-    "prefix": ["npm_install_npm_g"],
-    "body": ["ECHO + 升级 npm && call npm install -g npm --registry https://registry.npmmirror.com", ""],
-    "description": ["npm 升级"]
-  },
-  "npm 检查 软件仓库位置": {
-    "prefix": ["npm_root_g"],
-    "body": ["ECHO 检查 软件仓库位置: && call npm root -g", ""],
-    "description": ["npm 检查 软件仓库位置"]
+  "npm 干净安装": {
+    "prefix": ["npm_ci"],
+    "body": ["npm ci", ""],
+    "description": ["npm 安装一个干净的项目"]
   },
   "npm 自定义仓库位置": {
     "prefix": ["npm_config_set_prefix"],
@@ -72,78 +66,103 @@
     ],
     "description": ["切换npm国内镜像源"]
   },
-  "npm 安全机制批准": {
-    "prefix": ["npm_approve"],
-    "body": [
-      "ECHO.= 安全机制批准 + 重建项目依赖",
-      "@REM  ! npm approve-scripts::https://npm.nodejs.cn/cli/v12/commands/npm-approve-scripts",
-      "@REM  ? --all 一次性批准每个带有未经审核安装脚本的软件包",
-      "@REM  ? --allow-scripts-pending 允许批准带有未经审核安装脚本的软件包",
-      "call npm approve-scripts --allow-scripts-pending && call npm install-scripts approve --all",
-      "@REM  * 重建项目依赖（ --force 强制重建【一般不需要】 ）",
-      "call npm rebuild",
-      ""
-    ],
-    "description": ["npm 安全机制批准"]
+  "npm 初始化新项目": {
+    "prefix": ["npm_init"],
+    "body": ["ECHO.* 初始化 npm 项目 && call npm init", ""],
+    "description": ["npm 初始化新项目"]
+  },
+  "npm 自动初始化新项目(默认配置)": {
+    "prefix": ["npm_init_y"],
+    "body": ["ECHO.* 自动初始化 npm 项目", "call npm init -y", ""],
+    "description": ["npm 自动初始化新项目(默认配置)"]
+  },
+  "升级 npm": {
+    "prefix": ["npm_install_npm_g", "npm_i_npm_g"],
+    "body": ["ECHO + 升级 npm && call npm i -g npm --registry https://registry.npmmirror.com", ""],
+    "description": ["升级npm"]
   },
   "npm 安装模块(生产依赖)": {
-    "prefix": ["npm_install"],
-    "body": ["npm install ${1:express} --registry https://registry.npmmirror.com", ""],
+    "prefix": ["npm_install", "npm_i"],
+    "body": ["npm i ${1:express} --registry https://registry.npmmirror.com", ""],
     "description": ["npm 安装模块(生产依赖)"]
   },
   "npm 安装模块 D(开发依赖)": {
-    "prefix": ["npm_install_D"],
-    "body": ["npm install -D ${1:express} --registry https://registry.npmmirror.com", ""],
+    "prefix": ["npm_install_D", "npm_i_D"],
+    "body": ["npm i -D ${1:express} --registry https://registry.npmmirror.com", ""],
     "description": ["npm 安装模块 D(开发依赖)"]
   },
   "npm 安装模块 g(全局依赖)": {
-    "prefix": ["npm_install_g"],
-    "body": ["npm install -g ${1:express} --registry https://registry.npmmirror.com", ""],
+    "prefix": ["npm_install_g", "npm_i_g"],
+    "body": ["npm i -g ${1:express} --registry https://registry.npmmirror.com", ""],
     "description": ["npm 安装模块 g(全局依赖)"]
   },
   "npm 审批安装模块(生产依赖)": {
-    "prefix": ["npm_install__allow_scripts"],
-    "body": ["npm install ${1:bun} --allow-scripts=${1:bun} --registry https://registry.npmmirror.com"],
+    "prefix": ["npm_install__allow_scripts", "npm_i__allow_scripts"],
+    "body": ["npm i ${1:bun} --allow-scripts=${1:bun} --registry https://registry.npmmirror.com"],
     "description": ["npm 审批安装模块(生产依赖)"]
   },
   "npm 审批安装模块(开发依赖)": {
-    "prefix": ["npm_install__allow_scripts_D"],
-    "body": ["npm install -D ${1:bun} --allow-scripts=${1:bun} --registry https://registry.npmmirror.com"],
+    "prefix": ["npm_install__allow_scripts_D", "npm_i__allow_scripts_D"],
+    "body": ["npm i -D ${1:bun} --allow-scripts=${1:bun} --registry https://registry.npmmirror.com"],
     "description": ["npm 审批安装模块(开发依赖)"]
   },
   "npm 审批安装模块(全局依赖)": {
-    "prefix": ["npm_install__allow_scripts_g"],
-    "body": ["npm install -g ${1:bun} --allow-scripts=${1:bun} --registry https://registry.npmmirror.com"],
+    "prefix": ["npm_install__allow_scripts_g", "npm_i__allow_scripts_g"],
+    "body": ["npm i -g ${1:bun} --allow-scripts=${1:bun} --registry https://registry.npmmirror.com"],
     "description": ["npm 审批安装模块(全局依赖)"]
-  },
-  "npm 卸载模块": {
-    "prefix": ["npm_uninstall"],
-    "body": ["npm uninstall ${1:express}", ""],
-    "description": ["npm 卸载模块"]
-  },
-  "npm 卸载模块 D(开发依赖)": {
-    "prefix": ["npm_uninstall_D"],
-    "body": ["npm uninstall -D ${1:express}", ""],
-    "description": ["npm 卸载模块 D(开发依赖)"]
-  },
-  "npm 卸载模块 g(全局依赖)": {
-    "prefix": ["npm_uninstall_g"],
-    "body": ["npm uninstall -g ${1:express}", ""],
-    "description": ["npm 卸载模块 g(全局依赖)"]
-  },
-  "npm 更新模块": {
-    "prefix": ["npm_update"],
-    "body": ["npm update ${1:express}", ""],
-    "description": ["npm 更新模块"]
   },
   "npm TypeScript 必备库": {
     "prefix": ["npm_ts_"],
     "body": [
       "ECHO.+ TypeScript :: @types/node 类型定义; typescript 构建工具; tsx 运行时加速器（监听文件变化 tsx watch filePath）",
-      "call npm install -g @types/node typescript tsx --registry https://registry.npmmirror.com",
-      "call npm install -D @types/node typescript tsx --registry https://registry.npmmirror.com",
+      "call npm i -g @types/node typescript tsx --registry https://registry.npmmirror.com",
+      "call npm i -D @types/node typescript tsx --registry https://registry.npmmirror.com",
       ""
     ],
     "description": ["npm TypeScript 必备库"]
+  },
+  "npm 检查 软件仓库位置": {
+    "prefix": ["npm_root_g"],
+    "body": ["ECHO 检查 软件仓库位置: && call npm root -g", ""],
+    "description": ["npm 检查 软件仓库位置"]
+  },
+  "npm 卸载模块": {
+    "prefix": ["npm_uninstall", "npm_un"],
+    "body": ["npm un${1:express}", ""],
+    "description": ["npm 卸载模块"]
+  },
+  "npm 卸载模块 D(开发依赖)": {
+    "prefix": ["npm_uninstall_D", "npm_un_D"],
+    "body": ["npm un-D ${1:express}", ""],
+    "description": ["npm 卸载模块 D(开发依赖)"]
+  },
+  "npm 卸载模块 g(全局依赖)": {
+    "prefix": ["npm_uninstall_g", "npm_un_g"],
+    "body": ["npm un-g ${1:express}", ""],
+    "description": ["npm 卸载模块 g(全局依赖)"]
+  },
+  "npm 更新模块": {
+    "prefix": ["npm_update", "npm_u"],
+    "body": ["npm u ${1:express}", ""],
+    "description": ["npm 更新模块"]
+  },
+  "npm 更新所有模块": {
+    "prefix": ["npm_update_all", "npm_u_all"],
+    "body": [
+      "@REM * npm项目依赖-全局依赖更新",
+      "call npm i -g npm-check-updates",
+      "call ncu",
+      "call ncu -u",
+      "call npm i --registry https://registry.npmmirror.com",
+      "call npm u -g --registry https://registry.npmmirror.com",
+      "call npm i -g --allow-scripts=bun,esbuild --registry https://registry.npmmirror.com",
+      ""
+    ],
+    "description": ["npm 更新所有模块"]
+  },
+  "npm 版本号": {
+    "prefix": ["npm_version"],
+    "body": ["ECHO = npm 版本号: && call npm -v", ""],
+    "description": ["npm 版本号"]
   }
 }
